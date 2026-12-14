@@ -184,7 +184,7 @@ npm --prefix functions run bench -- --cases portrait-photo,mascot-sticker --samp
 | `web/public/lounge/icon.png` | 라운지 버튼 아이콘 — 빨간 지붕 집, 굴뚝에 민트 리본 |
 | `web/public/lounge/greet.png` | 라운지 인사 아이콘(132×132, 투명 배경) — 손 흔드는 토마토색 크레용 벙어리장갑 + 갈색 움직임 선. 친구 이름표 아래 인사 표시·휴대폰 인사 버튼·인사할 때 머리 옆 |
 | `web/public/desktop/music-tomato.png`, `desktop/assets/character-music.png` | 토마토 뮤직 — 민트 헤드폰을 쓰고 눈 감고 흔드는 토마토(음표 포함) |
-| `desktop/assets/music-play.png`, `music-pause.png`, `web/public/lounge/greet.png` | 음악 켜기(레몬색 동그라미 + 토마토색 음표·민트 리본)·끄기(일시정지 막대)·인사(손 흔드는 토마토색 벙어리장갑) 아이콘 — ChatGPT로 캐릭터를 참고 그림으로 붙여 한 장에 3개를 그린 뒤 잘라 132px 로 줄임(2026-12-14) |
+| `desktop/assets/music-play.png`, `music-pause.png` | 바탕화면 토마토의 음악 켜기(레몬색 동그라미 + 토마토색 음표·민트 리본)·끄기(일시정지 막대) 단추 — ChatGPT로 캐릭터를 참고 그림으로 붙여 위의 인사 아이콘과 한 장에 그린 뒤 잘라 132px 로 줄임(2026-12-14) |
 | `docs/assets/lounge/` | 위 그림들의 원본 (`lounge-map.png` = 지금 쓰는 얇은 선 맵) |
 | `docs/assets/tomato-drafts/` | 캐릭터 시안 A(외곽선 없는 크레용) · B(광택 게임 아이콘) · **C(리본 토마토, 적용됨)**, A·B 비교 이미지 `compare.png` |
 
