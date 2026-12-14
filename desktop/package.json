@@ -1,0 +1,18 @@
+{
+  "name": "tomatok-desktop",
+  "productName": "tomatok",
+  "version": "0.3.2",
+  "description": "tomatok 바탕화면 토마토 — 작업 표시줄 위에서 새 메시지를 말풍선·알림음으로 알려 주고, 유튜브 음악도 켜고 끄는 데스크톱 앱",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --app-url=http://localhost:5174",
+    "test": "node --test test/",
+    "pack": "electron-packager . tomatok --platform=win32 --arch=x64 --icon=assets/icon.ico --out=out --overwrite --asar --ignore=^/out --ignore=^/test --ignore=^/scripts --ignore=^/\\.gitignore --app-copyright=tomatok --win32metadata.ProductName=tomatok --win32metadata.FileDescription=tomatok && node scripts/prune-locales.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.7.0"
+  }
+}

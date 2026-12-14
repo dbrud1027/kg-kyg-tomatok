@@ -1,0 +1,232 @@
+/* 토마토 뮤직 패널 — 팔레트: #FF6F59 #FFD7A5 #FCFFB5 #CCFFC0 + 흰색·검은색 */
+:root {
+  --tomato: #ff6f59;
+  --peach: #ffd7a5;
+  --lemon: #fcffb5;
+  --mint: #ccffc0;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  background: transparent;
+  font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  color: #000;
+  overflow: hidden;
+}
+.panel {
+  width: 372px;
+  margin: 6px;
+  padding: 10px 8px 10px;
+  border: 2px solid var(--tomato);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 2px 8px;
+  font-size: 14px;
+}
+.head-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.head-sub {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--lemon);
+  font-size: 11px;
+  font-weight: 700;
+}
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #000;
+  font: 700 18px/1 inherit;
+  cursor: pointer;
+}
+.icon-btn:hover {
+  background: var(--peach);
+}
+.close {
+  margin-left: auto;
+}
+/* 유튜브 정책: 플레이어 보이는 크기 최소 200×200 */
+.screen {
+  position: relative;
+  width: 356px;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #000;
+}
+.screen iframe {
+  display: block;
+  width: 356px;
+  height: 200px;
+  border: 0;
+}
+.empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 20px;
+  background: var(--lemon);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+.empty b {
+  font-size: 15px;
+}
+.empty[hidden] {
+  display: none;
+}
+.now {
+  margin: 8px 2px 4px;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 2px;
+}
+.ctl {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 2px solid #000;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  font: 700 13px/1 inherit;
+  cursor: pointer;
+}
+.ctl.main {
+  width: 42px;
+  height: 42px;
+  background: var(--tomato);
+  border-color: var(--tomato);
+  color: #fff;
+  font-size: 15px;
+}
+.ctl:hover {
+  background: var(--lemon);
+}
+.ctl.main:hover {
+  background: #000;
+  border-color: #000;
+}
+.list-btn {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mint);
+  color: #000;
+  font: 700 12px/1 inherit;
+  cursor: pointer;
+}
+.list-btn[aria-expanded='true'] {
+  background: #000;
+  color: #fff;
+}
+.add {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.add input {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 0 12px;
+  border: 2px solid var(--peach);
+  border-radius: 10px;
+  font: 13px/1 inherit;
+  outline: none;
+}
+.add input:focus {
+  border-color: var(--tomato);
+}
+.add button {
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #000;
+  color: #fff;
+  font: 700 13px/1 inherit;
+  cursor: pointer;
+}
+.msg {
+  min-height: 0;
+  margin: 6px 2px 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.msg:empty {
+  display: none;
+}
+.list {
+  max-height: 168px;
+  margin: 8px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 8px;
+}
+.list li.on {
+  background: var(--lemon);
+}
+.pick {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 6px;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: #000;
+  font: 13px/1.2 inherit;
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.list li.on .pick {
+  font-weight: 700;
+}
+.del {
+  font-size: 15px;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}

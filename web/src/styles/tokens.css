@@ -1,0 +1,109 @@
+/*
+ * tomatok 디자인 토큰
+ * 포인트 컬러는 첨부 팔레트 4색 + 흰색/검은색만 사용한다.
+ * 회색 계열이 필요하면 새 색을 만들지 않고 검정/흰색의 투명도로 표현한다.
+ */
+:root {
+  /* 팔레트 (원본 이미지에서 추출) */
+  --c-tomato: #ff6f59;
+  --c-peach: #ffd7a5;
+  --c-lemon: #fcffb5;
+  --c-mint: #ccffc0;
+  --c-white: #ffffff;
+  --c-black: #000000;
+
+  /* 역할 토큰 — 라이트 */
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: rgba(0, 0, 0, 0.035);
+  --surface-3: rgba(0, 0, 0, 0.06);
+  --ink: #000000;
+  --ink-2: rgba(0, 0, 0, 0.62);
+  --ink-3: rgba(0, 0, 0, 0.4);
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.16);
+  --overlay: rgba(0, 0, 0, 0.42);
+
+  --accent: var(--c-tomato);
+  --on-accent: #ffffff;
+  --accent-soft: var(--c-peach);
+  --highlight: var(--c-lemon);
+  --positive: var(--c-mint);
+
+  --chat-bg: var(--c-peach);
+  --chat-head: rgba(255, 215, 165, 0.92);
+  --bubble-me: var(--c-lemon);
+  --bubble-me-ink: #000000;
+  --bubble-other: #ffffff;
+  --bubble-other-ink: #000000;
+  --chat-meta: rgba(0, 0, 0, 0.55);
+  --chat-chip: rgba(0, 0, 0, 0.12);
+  --unread-num: #000000;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-2: 0 8px 32px rgba(0, 0, 0, 0.18);
+
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 18px;
+  --radius-avatar: 38%;
+
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic',
+    'Noto Sans KR', system-ui, sans-serif;
+  --fs-xs: 11px;
+  --fs-s: 12px;
+  --fs-m: 14px;
+  --fs-l: 16px;
+  --fs-xl: 20px;
+
+  --rail-w: 68px;
+  --panel-w: 360px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #000000;
+    --surface: #000000;
+    --surface-2: rgba(255, 255, 255, 0.07);
+    --surface-3: rgba(255, 255, 255, 0.11);
+    --ink: #ffffff;
+    --ink-2: rgba(255, 255, 255, 0.68);
+    --ink-3: rgba(255, 255, 255, 0.44);
+    --line: rgba(255, 255, 255, 0.1);
+    --line-strong: rgba(255, 255, 255, 0.2);
+    --overlay: rgba(0, 0, 0, 0.6);
+    --chat-bg: #000000;
+    --chat-head: rgba(0, 0, 0, 0.88);
+    --bubble-other: rgba(255, 255, 255, 0.12);
+    --bubble-other-ink: #ffffff;
+    --chat-meta: rgba(255, 255, 255, 0.55);
+    --chat-chip: rgba(255, 255, 255, 0.14);
+    --unread-num: var(--c-lemon);
+    --shadow-2: 0 8px 32px rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #000000;
+  --surface: #000000;
+  --surface-2: rgba(255, 255, 255, 0.07);
+  --surface-3: rgba(255, 255, 255, 0.11);
+  --ink: #ffffff;
+  --ink-2: rgba(255, 255, 255, 0.68);
+  --ink-3: rgba(255, 255, 255, 0.44);
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.2);
+  --overlay: rgba(0, 0, 0, 0.6);
+  --chat-bg: #000000;
+  --chat-head: rgba(0, 0, 0, 0.88);
+  --bubble-other: rgba(255, 255, 255, 0.12);
+  --bubble-other-ink: #ffffff;
+  --chat-meta: rgba(255, 255, 255, 0.55);
+  --chat-chip: rgba(255, 255, 255, 0.14);
+  --unread-num: var(--c-lemon);
+  --shadow-2: 0 8px 32px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}

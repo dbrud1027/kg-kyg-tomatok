@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "description": "tomatok 이미지 하네스 벤치마크 케이스. 각 케이스를 실서비스와 같은 파이프라인으로 생성하고 절대 루브릭(품질)과 시리즈/보존도(일관성)로 채점합니다.",
+  "cases": [
+    {
+      "id": "portrait-photo",
+      "category": "인물 사진",
+      "mode": "generate",
+      "prompt": "창가에서 책을 읽는 20대 여성의 인물 사진, 늦은 오후 햇살, 따뜻하고 차분한 분위기",
+      "style": "photo",
+      "aspect": "portrait"
+    },
+    {
+      "id": "product-earbuds",
+      "category": "제품",
+      "mode": "generate",
+      "prompt": "흰색 무선 이어폰과 케이스 제품 사진, 대리석 받침 위, 고급스러운 광고 느낌",
+      "style": "photo",
+      "aspect": "square"
+    },
+    {
+      "id": "food-kimchi-stew",
+      "category": "음식",
+      "mode": "generate",
+      "prompt": "김이 모락모락 나는 김치찌개 한 그릇과 밥, 나무 테이블, 위에서 내려다본 사진",
+      "style": "photo",
+      "aspect": "square"
+    },
+    {
+      "id": "landscape-jeju",
+      "category": "풍경",
+      "mode": "generate",
+      "prompt": "제주도 오름 너머로 해가 뜨는 풍경, 안개 낀 억새밭",
+      "style": "cinematic",
+      "aspect": "landscape"
+    },
+    {
+      "id": "poster-korean-text",
+      "category": "한글 타이포 포스터",
+      "mode": "generate",
+      "prompt": "\"토마톡 여름 페스티벌\" 이라는 문구가 크게 들어간 레트로 포스터, 토마토와 수박 일러스트, 하단에 \"8월 15일\"",
+      "style": "illustration",
+      "aspect": "portrait"
+    },
+    {
+      "id": "mascot-sticker",
+      "category": "캐릭터(일관성)",
+      "mode": "generate",
+      "prompt": "동글동글한 빨간 토마토 캐릭터가 초록 잎사귀 꼭지를 달고 두 팔을 번쩍 들며 인사하는 이모티콘",
+      "style": "sticker",
+      "aspect": "square"
+    },
+    {
+      "id": "mascot-rain-3d",
+      "category": "캐릭터(일관성)",
+      "mode": "generate",
+      "prompt": "동글동글한 빨간 토마토 캐릭터가 노란 우비를 입고 비 오는 골목을 걸어가는 장면",
+      "style": "3d",
+      "aspect": "landscape"
+    },
+    {
+      "id": "anime-rooftop",
+      "category": "애니메",
+      "mode": "generate",
+      "prompt": "벚꽃이 흩날리는 학교 옥상에서 하늘을 올려다보는 교복 입은 소년, 애니메이션 키비주얼",
+      "style": "anime",
+      "aspect": "landscape"
+    },
+    {
+      "id": "watercolor-cafe",
+      "category": "수채화",
+      "mode": "generate",
+      "prompt": "비 오는 날 서울 골목의 작은 카페 외관, 따뜻한 불빛이 새어 나오는 창문",
+      "style": "watercolor",
+      "aspect": "portrait"
+    },
+    {
+      "id": "icon-3d-bubble",
+      "category": "3D 아이콘",
+      "mode": "generate",
+      "prompt": "토마토 색 말풍선 모양의 3D 메신저 앱 아이콘, 민트색 포인트, 둥근 사각형 배경",
+      "style": "3d",
+      "aspect": "square"
+    },
+    {
+      "id": "cinematic-neon",
+      "category": "시네마틱",
+      "mode": "generate",
+      "prompt": "네온사인이 젖은 아스팔트에 비치는 비 오는 밤거리, 투명 우산을 든 사람의 뒷모습",
+      "style": "cinematic",
+      "aspect": "landscape"
+    },
+    {
+      "id": "minimal-moon",
+      "category": "미니멀",
+      "mode": "generate",
+      "prompt": "산 능선과 보름달을 세 가지 색으로만 표현한 미니멀 포스터",
+      "style": "minimal",
+      "aspect": "portrait"
+    },
+    {
+      "id": "edit-recolor-hoodie",
+      "category": "수정: 의상 변경",
+      "mode": "edit",
+      "prompt": "남자의 흰 티셔츠를 민트색 후드티로 바꿔줘. 얼굴과 배경은 그대로",
+      "style": "auto",
+      "aspect": "square",
+      "source": { "prompt": "흰 티셔츠를 입은 30대 남자가 공원 벤치에 앉아 웃고 있는 사진", "style": "photo", "aspect": "square" }
+    },
+    {
+      "id": "edit-background-cafe",
+      "category": "수정: 배경 교체",
+      "mode": "edit",
+      "prompt": "배경을 햇살 드는 아늑한 카페 창가로 바꿔줘. 머그컵은 그대로",
+      "style": "auto",
+      "aspect": "square",
+      "source": { "prompt": "흰 배경 위 테라코타색 세라믹 머그컵 제품 사진", "style": "photo", "aspect": "square" }
+    },
+    {
+      "id": "edit-add-parasol",
+      "category": "수정: 오브젝트 추가",
+      "mode": "edit",
+      "prompt": "모래사장 오른쪽에 빨간 파라솔과 비치 의자를 추가해줘",
+      "style": "auto",
+      "aspect": "landscape",
+      "source": { "prompt": "맑은 날 한적한 동해 바다 해변 풍경", "style": "photo", "aspect": "landscape" }
+    },
+    {
+      "id": "edit-style-watercolor",
+      "category": "수정: 스타일 변환",
+      "mode": "edit",
+      "prompt": "이 사진을 부드러운 수채화 그림으로 바꿔줘. 구도와 인물은 그대로",
+      "style": "watercolor",
+      "aspect": "portrait",
+      "source": { "prompt": "한옥 마을 골목을 걷는 한복 입은 여성의 뒷모습 사진", "style": "photo", "aspect": "portrait" }
+    }
+  ]
+}

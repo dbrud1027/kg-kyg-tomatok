@@ -1,0 +1,31 @@
+{
+  "name": "tomatok-functions",
+  "private": true,
+  "description": "tomatok Cloud Functions — 토마토 AI 챗봇 & AI 이미지 생성/수정 파이프라인",
+  "type": "commonjs",
+  "main": "lib/index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:watch": "tsc -p tsconfig.json --watch",
+    "typecheck:harness": "tsc -p harness/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "serve": "npm run build && firebase emulators:start --only functions,auth,firestore,storage",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log",
+    "bench": "tsx harness/bench.ts"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.6.0",
+    "firebase-functions": "^7.4.0",
+    "openai": "^7.72.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

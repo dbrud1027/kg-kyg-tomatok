@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>tomatok 토마토 뮤직</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2" />
+  </head>
+  <body>
+    <main class="panel" id="panel">
+      <header class="head">
+        <img class="head-icon" id="head-icon" src="/desktop/music-tomato.png?v=1" alt="" />
+        <b>토마토 뮤직</b>
+        <span class="head-sub">YouTube</span>
+        <button class="icon-btn close" id="close" type="button" aria-label="창 닫기 (음악은 계속 나와요)" title="창 닫기 — 음악은 계속 나와요. 끄려면 토마토의 ■ 버튼">×</button>
+      </header>
+      <!-- 유튜브 정책: 재생 중에는 영상(최소 200×200)이 보여야 함 -->
+      <div class="screen">
+        <div id="yt"></div>
+        <div class="empty" id="empty">
+          <b>유튜브 링크를 붙여 넣어 주세요</b>
+          <span>영상·쇼츠·재생목록 주소를 아래 칸에 넣으면 여기서 재생돼요.<br />채팅에 온 유튜브 링크의 “토마토로 듣기”도 돼요.</span>
+        </div>
+      </div>
+      <p class="now" id="now">재생할 곡이 없어요</p>
+      <div class="controls">
+        <button class="ctl" id="prev" type="button" aria-label="이전 곡" title="이전 곡">⏮</button>
+        <button class="ctl main" id="play" type="button" aria-label="재생" title="재생">▶</button>
+        <button class="ctl" id="next" type="button" aria-label="다음 곡" title="다음 곡">⏭</button>
+        <button class="list-btn" id="list-btn" type="button" aria-expanded="false" aria-controls="list">목록 0</button>
+      </div>
+      <form class="add" id="add">
+        <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="유튜브 링크 붙여넣기" aria-label="유튜브 링크" />
+        <button type="submit">추가</button>
+      </form>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <ul class="list" id="list" hidden></ul>
+    </main>
+    <script type="module" src="/src/player/main.ts"></script>
+  </body>
+</html>

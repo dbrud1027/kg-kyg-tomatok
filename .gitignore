@@ -1,0 +1,43 @@
+# dependencies
+node_modules/
+
+# builds
+web/dist/
+functions/lib/
+coverage/
+
+# secrets — never commit
+.env
+.env.*
+!.env.example
+!.env.demo
+!.env.emulator
+*.local
+.secret.local
+service-account*.json
+# 에뮬레이터 테스트 계정(예시: scripts/emulator-test-accounts.example.json)
+scripts/emulator-test-accounts.json
+
+# firebase
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+database-debug.log*
+pubsub-debug.log*
+
+# harness outputs (generated images / reports)
+functions/harness/out/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 데스크톱 앱 빌드·배포 묶음
+desktop/out/
+*.zip
+
+# Claude Code 개인 설정
+.claude/settings.local.json

@@ -1,0 +1,516 @@
+/* 바탕화면 토마토 — 팔레트: #FF6F59 #FFD7A5 #FCFFB5 #CCFFC0 + 흰색·검은색 */
+:root {
+  --tomato: #ff6f59;
+  --peach: #ffd7a5;
+  --lemon: #fcffb5;
+  --mint: #ccffc0;
+  /* 캐릭터 높이(대략) — 말풍선은 이 위에 */
+  --char-h: 112px;
+  /* 작업 표시줄에서 살짝 띄움 — 화면 배율 150% 등에서 경계가 반 픽셀에 걸려 발끝 윤곽이 잘리던 문제 (2026-12-14) */
+  --lift: 6px;
+}
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  color: #000;
+}
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ── 캐릭터 ── */
+.char {
+  position: absolute;
+  bottom: var(--lift);
+  left: 50%;
+  width: 120px;
+  transform: translateX(-50%);
+  z-index: 1;
+  cursor: grab;
+  touch-action: none;
+}
+.char img {
+  display: block;
+  width: 100%;
+  transform-origin: 50% 100%;
+  animation: idle 3.4s ease-in-out infinite;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18));
+  pointer-events: none;
+}
+.char.excited img {
+  width: 136px;
+  margin-left: -8px;
+}
+.char.hop img {
+  animation: hop 0.9s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+.char.dragging {
+  cursor: grabbing;
+}
+.char.dragging img {
+  animation: none;
+  transform: rotate(-5deg) translateY(-6px);
+}
+@keyframes idle {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.025, 0.97);
+  }
+}
+@keyframes hop {
+  0% {
+    transform: scale(1, 1);
+  }
+  15% {
+    transform: scale(1.08, 0.88);
+  }
+  40% {
+    transform: translateY(-26px) scale(0.95, 1.06);
+  }
+  65% {
+    transform: translateY(0) scale(1.06, 0.92);
+  }
+  82% {
+    transform: translateY(-6px) scale(1, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+.badge {
+  position: absolute;
+  top: 4px;
+  right: -2px;
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border: 2px solid #fff;
+  border-radius: 11px;
+  background: var(--tomato);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ── 토마토 뮤직 켜기/끄기 단추 (2026-12-14 다시 그림: ChatGPT 로 만든 크레용 아이콘) ──
+   캐릭터 오른쪽 아래, 캐릭터 그림(기본·음악·신남 3가지)과 겹치지 않는 자리(중심에서 +58px, 발 높이)에 작게 26px.
+   꺼져 있을 때: 캐릭터에 마우스를 올리면 레몬색 ♫ 단추가 톡 나타남. 켜져 있을 때: 일시정지 단추가 계속 보이고 음표가 살랑살랑 올라감 */
+.music-btn {
+  position: absolute;
+  bottom: var(--lift);
+  left: calc(50% + 58px);
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.6) rotate(-20deg);
+  transform-origin: 0% 100%;
+  transition: opacity 0.18s, transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+  pointer-events: none;
+}
+.music-btn img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1.5px rgba(70, 35, 20, 0.25));
+  pointer-events: none;
+  transition: transform 0.15s;
+}
+.music-btn .mb-pause,
+#stage.music-on .music-btn .mb-play {
+  display: none;
+}
+#stage.music-on .music-btn .mb-pause {
+  display: block;
+}
+#stage.near .music-btn,
+#stage.music-on .music-btn {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.music-btn:hover img {
+  transform: scale(1.1) rotate(-6deg);
+}
+.music-btn:active img {
+  transform: scale(0.92);
+}
+.music-btn:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+/* 음악이 나오는 동안 단추에서 음표가 올라감 */
+.mb-note {
+  position: absolute;
+  top: -6px;
+  font: 800 11px/1 'Malgun Gothic', system-ui, sans-serif;
+  color: var(--tomato);
+  -webkit-text-stroke: 0.6px rgba(90, 40, 20, 0.7);
+  opacity: 0;
+  pointer-events: none;
+}
+.mb-note.n1 {
+  left: 2px;
+}
+.mb-note.n2 {
+  right: -6px;
+  font-size: 10px;
+}
+#stage.music-on .mb-note.n1 {
+  animation: note-up 2.4s ease-out infinite;
+}
+#stage.music-on .mb-note.n2 {
+  animation: note-up 2.4s ease-out 1.2s infinite;
+}
+@keyframes note-up {
+  0% {
+    opacity: 0;
+    transform: translate(0, 6px) rotate(-10deg) scale(0.7);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4px, -20px) rotate(12deg) scale(1);
+  }
+}
+/* 음악 듣는 그림(헤드폰·음표 포함)은 조금 넓어서 크게 */
+#stage.music-on .char:not(.excited) img {
+  width: 142px;
+  margin-left: -11px;
+}
+#stage.music-on .char:not(.excited):not(.dragging) img {
+  animation: sway 1.2s ease-in-out infinite;
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg) scale(1.02, 0.98);
+  }
+}
+
+/* ── 말풍선 (2026-12-14 다듬음) ──
+   프리텐다드 · 굵은 테두리 대신 얇은 윤곽 + 캐릭터 크레용 선과 같은 갈색 그림자 · 꼬리까지 한 몸 · 방 이름은 피치색 알약 */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('fonts/PretendardVariable.woff2') format('woff2-variations'), url('fonts/PretendardVariable.woff2') format('woff2');
+  font-weight: 45 920;
+  font-display: swap;
+}
+.note {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  /* 말풍선+꼬리 모양 그대로 따라가는 얇은 윤곽과 부드러운 그림자 */
+  filter: drop-shadow(0 0 0.7px rgba(70, 35, 20, 0.6)) drop-shadow(0 6px 12px rgba(70, 35, 20, 0.16));
+  transform-origin: 50% calc(100% - var(--char-h) - 8px - var(--lift));
+}
+.note.pop {
+  animation: pop 0.36s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.bubble {
+  position: absolute;
+  bottom: calc(var(--char-h) + 20px + var(--lift));
+  left: 80px;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 210px;
+  max-width: 296px;
+  padding: 12px 14px 13px;
+  border-radius: 20px;
+  background: #fff;
+  font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.bubble[hidden],
+.tail[hidden] {
+  display: none;
+}
+.tail {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--char-h) + 12px + var(--lift));
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-bottom-right-radius: 4px;
+  background: #fff;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+/* 누를 수 있다는 표시: 마우스를 올리면 말풍선 전체(꼬리 포함)가 레몬색 */
+.bubble:hover,
+.bubble:hover + .tail {
+  background: var(--lemon);
+}
+.b-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 18px; /* × 자리 */
+}
+.b-avatar {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  font-size: 15px;
+  font-weight: 700;
+}
+.b-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.b-avatar img[hidden] {
+  display: none;
+}
+.b-who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.b-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  line-height: 1.25;
+}
+.b-line b {
+  overflow: hidden;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.b-time {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.45);
+}
+.b-room {
+  align-self: flex-start;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 2px 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--peach);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.b-room:empty {
+  display: none;
+}
+/* 말풍선이 떠 있는 동안 더 온 메시지 수: 이름 줄 끝의 작은 토마토색 알약 */
+.b-more {
+  flex: none;
+  align-self: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--tomato);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.b-more[hidden] {
+  display: none;
+}
+.b-text {
+  display: -webkit-box;
+  margin: 9px 0 0;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.1px;
+  color: #111;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  text-wrap: pretty; /* 마지막 줄에 한 단어만 남지 않게 */
+}
+/* × 는 평소엔 숨기고 말풍선에 마우스를 올렸을 때만 */
+.b-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.4);
+  font: 400 18px/24px 'Pretendard', system-ui, sans-serif;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.bubble:hover .b-close,
+.b-close:focus-visible {
+  opacity: 1;
+}
+.b-close:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: #000;
+}
+/* 안내 말풍선(보낸 사람 없음) */
+.bubble.hint .b-head {
+  display: none;
+}
+.bubble.hint {
+  padding-right: 34px;
+}
+.bubble.hint .b-text {
+  margin: 0;
+  font-size: 14.5px;
+}
+
+/* ── 숨기기 = 작은 토마토 아이콘 (2026-12-14) ──
+   작업 표시줄 위 같은 자리에 레몬색 동그라미로 남음. 누르면 다시 크게, 좌우로 끌기, 오른쪽 클릭 = 메뉴.
+   새 메시지: 말풍선 없이 폴짝 + 숫자 + 알림음 */
+.mini {
+  position: absolute;
+  bottom: var(--lift);
+  left: 50%;
+  z-index: 1;
+  display: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: 46px;
+  height: 46px;
+  margin-left: -23px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--lemon);
+  box-shadow: 0 0 0 1px rgba(70, 35, 20, 0.35), 0 3px 8px rgba(70, 35, 20, 0.22);
+  cursor: pointer;
+  touch-action: none;
+  transition: background 0.15s, transform 0.15s;
+}
+#stage.is-mini .mini {
+  display: grid;
+  animation: mini-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+#stage.is-mini .char,
+#stage.is-mini .music-btn,
+#stage.is-mini .note {
+  display: none;
+}
+.mini img {
+  display: block;
+  width: 38px;
+  transform: translateY(1px);
+  pointer-events: none;
+}
+.mini:hover {
+  background: var(--mint);
+  transform: scale(1.06);
+}
+.mini.dragging {
+  cursor: grabbing;
+  transform: rotate(-6deg);
+}
+.mini.hop img {
+  animation: mini-hop 0.8s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+.mini .badge {
+  top: -7px;
+  right: -9px;
+}
+@keyframes mini-in {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mini-hop {
+  0%,
+  100% {
+    transform: translateY(1px);
+  }
+  30% {
+    transform: translateY(-7px) scale(0.95, 1.06);
+  }
+  60% {
+    transform: translateY(1px) scale(1.06, 0.92);
+  }
+  80% {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #stage.is-mini .mini,
+  .mini.hop img,
+  #stage.music-on .mb-note,
+  .char img,
+  .char.hop img,
+  .note.pop,
+  #stage.music-on .char:not(.excited):not(.dragging) img {
+    animation: none;
+  }
+}

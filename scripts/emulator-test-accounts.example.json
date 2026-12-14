@@ -1,0 +1,15 @@
+{
+  "note": "로컬 Firebase 에뮬레이터 전용 테스트 계정 예시 — 이 파일을 emulator-test-accounts.json 으로 복사해 쓰세요 (그 파일은 git 제외). 실서비스 계정이 아님",
+  "accounts": [
+    {
+      "email": "tester1@example.com",
+      "password": "change-me-1",
+      "displayName": "테스터1"
+    },
+    {
+      "email": "tester2@example.com",
+      "password": "change-me-2",
+      "displayName": "테스터2"
+    }
+  ]
+}

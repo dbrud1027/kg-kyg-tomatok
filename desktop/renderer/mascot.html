@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https: data: http://localhost:* http://127.0.0.1:*"
+    />
+    <title>tomatok 토마토</title>
+    <link rel="stylesheet" href="mascot.css" />
+  </head>
+  <body>
+    <div id="stage">
+      <div id="note" class="note">
+        <div id="bubble" class="bubble hit" role="button" aria-live="polite" hidden>
+          <div class="b-head">
+            <span id="b-avatar" class="b-avatar"><img id="b-photo" alt="" /><span id="b-initial"></span></span>
+            <span class="b-who">
+              <span class="b-line"><b id="b-name"></b><span class="b-time">방금</span><span id="b-more" class="b-more" hidden></span></span>
+              <span id="b-room" class="b-room"></span>
+            </span>
+          </div>
+          <p id="b-text" class="b-text"></p>
+          <button id="b-close" class="b-close" type="button" aria-label="말풍선 닫기" title="닫기">×</button>
+        </div>
+        <div id="tail" class="tail" hidden></div>
+      </div>
+      <div id="char" class="char hit" title="좌우로 끌어서 옮기기 · 두 번 누르면 채팅 열기">
+        <img id="char-img" src="../assets/character.png" alt="tomatok 토마토" draggable="false" />
+        <span id="badge" class="badge" hidden></span>
+      </div>
+      <div id="mini" class="mini hit" role="button" aria-label="토마토 다시 크게 보이기" title="누르면 토마토가 다시 커져요 · 좌우로 끌어서 옮기기 · 오른쪽 클릭 = 메뉴">
+        <img src="../assets/icon.png" alt="" draggable="false" />
+        <span id="mini-badge" class="badge" hidden></span>
+      </div>
+      <button id="music-btn" class="music-btn hit" type="button" aria-label="토마토 뮤직 켜기" title="토마토 뮤직 켜기">
+        <img class="mb-play" src="../assets/music-play.png?v=1" alt="" draggable="false" />
+        <img class="mb-pause" src="../assets/music-pause.png?v=1" alt="" draggable="false" />
+        <span class="mb-note n1" aria-hidden="true">♪</span><span class="mb-note n2" aria-hidden="true">♫</span>
+      </button>
+    </div>
+    <script src="chime.js"></script>
+    <script src="mascot.js"></script>
+  </body>
+</html>

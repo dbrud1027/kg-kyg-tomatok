@@ -1,0 +1,40 @@
+rules_version = '2';
+
+// tomatok Storage 보안 규칙 — 경로는 docs/architecture.md 참고
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function signedIn() { return request.auth != null; }
+    function isImage() { return request.resource.contentType.matches('image/.*'); }
+    function isVideo() { return request.resource.contentType.matches('video/.*'); }
+    // Storage 규칙은 (default) Firestore DB만 읽을 수 있습니다.
+    // 채팅 데이터는 이름 있는 DB(kg-kyg-tomatok)에 있어서, Functions가 방 멤버 명단을
+    // (default) DB의 roomMembers/{roomId} 에 복사해 둡니다(functions/src/roomMirror.ts).
+    function isRoomMember(roomId) {
+      return signedIn()
+        && request.auth.uid in firestore.get(/databases/(default)/documents/roomMembers/$(roomId)).data.members;
+    }
+
+    // 프로필/배경, AI 수정 원본·마스크
+    match /users/{uid}/{allPaths=**} {
+      allow read: if signedIn();
+      allow write: if signedIn() && request.auth.uid == uid
+        && request.resource.size < 20 * 1024 * 1024
+        && isImage();
+    }
+
+    // AI 결과물: Functions(Admin SDK)만 쓰기
+    match /rooms/{roomId}/ai/{file} {
+      allow read: if isRoomMember(roomId);
+      allow write: if false;
+    }
+
+    // 채팅 사진(묶어보내기, 25MB 미만)·동영상(100MB 미만, web/src/lib/video.ts MAX_VIDEO_MB 와 같게)
+    match /rooms/{roomId}/{uid}/{file} {
+      allow read: if isRoomMember(roomId);
+      allow write: if isRoomMember(roomId) && request.auth.uid == uid
+        && ((isImage() && request.resource.size < 25 * 1024 * 1024)
+          || (isVideo() && request.resource.size < 100 * 1024 * 1024));
+    }
+  }
+}
