@@ -275,52 +275,6 @@
 .lounge-hint b {
   color: var(--c-lemon);
 }
-.lounge-log {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  width: min(360px, calc(100% - 24px));
-  padding: 8px 10px;
-  border-radius: var(--radius-m);
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: var(--lg-float);
-  font-size: 13px;
-}
-.lounge-log.folded {
-  width: auto;
-  padding: 6px;
-}
-.lounge-log ol {
-  margin: 6px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.lounge-log li {
-  overflow: hidden;
-  padding: 2px 0;
-  line-height: 1.35;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.lounge-log li b {
-  margin-right: 4px;
-}
-.lounge-log-toggle {
-  height: 24px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 12px;
-  background: var(--c-lemon);
-  color: #000;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
-}
-.lounge-log-toggle:hover {
-  background: var(--c-peach);
-}
 /* 터치 화면 방향 버튼: 흰 동그라미 + 그림자 */
 .lounge-pad {
   position: absolute;

@@ -113,7 +113,6 @@ export function Lounge({ room, chatOpen, chatUnread, onToggleChat }: LoungeProps
   const nearRef = useRef<string | null>(null);
 
   const [present, setPresent] = useState<string[]>([]);
-  const [log, setLog] = useState<Message[]>([]);
   const [bubbles, setBubbles] = useState<Record<string, Bubble>>({});
   const [emotes, setEmotes] = useState<Record<string, Emote>>({});
   const [bursts, setBursts] = useState<Burst[]>([]);
@@ -123,8 +122,6 @@ export function Lounge({ room, chatOpen, chatUnread, onToggleChat }: LoungeProps
   const [hint, setHint] = useState(true);
   /** 지금 키가 지도로 가는지 (입력칸·채팅 창에 있으면 아님) — Space 인사 표시용 */
   const [keysHere, setKeysHere] = useState(true);
-  // 터치 화면은 방향 버튼·인사 버튼과 겹치지 않게 대화 기록을 접어 둔 채 시작 (💬 로 채팅 창을 열면 다 보임)
-  const [logOpen, setLogOpen] = useState(() => !(window.matchMedia?.('(pointer: coarse)').matches ?? false));
   const [bgmOn, setBgmOn] = useState(readBgmPref);
   const bgm = useRef<LoungeBgm | null>(null);
   const bgmOnRef = useRef(bgmOn);
@@ -241,12 +238,11 @@ export function Lounge({ room, chatOpen, chatUnread, onToggleChat }: LoungeProps
     return () => clearInterval(t);
   }, [applyPresence]);
 
-  // ── 메시지: 아래 대화 기록 + 라운지에 들어온 뒤 온 말은 머리 위 말풍선 ──
+  // ── 메시지: 라운지에 들어온 뒤 온 말은 머리 위 말풍선 (지난 대화는 💬 채팅 창에서 — 라운지 안 '대화 보기/접기' 상자는 2026-12-15 사용자 요청으로 없앰) ──
   useEffect(
     () =>
       api.watchMessages(room.id, 40, (msgs) => {
         const vis = msgs.filter((m) => !m.deleted && m.type !== 'system' && !m.hiddenFor?.includes(me.uid));
-        setLog(vis.slice(-30));
         const now = Date.now();
         const fresh = vis.filter((m) => !bubbled.current.has(m.id) && m.createdAt >= enteredAt.current - 1500);
         if (!fresh.length) return;
@@ -629,21 +625,6 @@ export function Lounge({ room, chatOpen, chatUnread, onToggleChat }: LoungeProps
             <b>{coarse ? '◀▲▶' : 'WASD'}</b> 걷기 · <b>Enter</b> 말하기 · 친구 옆에서 <b>{coarse ? '인사 버튼' : 'Space'}</b> 인사
           </div>
         )}
-
-        <section className={`lounge-log${logOpen ? '' : ' folded'}`} aria-label="라운지 대화">
-          <button className="lounge-log-toggle" onClick={() => setLogOpen((v) => !v)} onMouseDown={keepFocus} aria-expanded={logOpen}>
-            대화 {logOpen ? '접기' : '보기'}
-          </button>
-          {logOpen && (
-            <ol>
-              {log.slice(-6).map((m) => (
-                <li key={m.id}>
-                  <b>{nameOf(m.senderId)}</b> {bubbleText(m)}
-                </li>
-              ))}
-            </ol>
-          )}
-        </section>
 
         {coarse && (
           <div className="lounge-pad" aria-label="이동 버튼">
