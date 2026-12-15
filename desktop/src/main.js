@@ -14,6 +14,7 @@ const { startLoopbackLogin } = require('./loopback');
 const { cleanNotice, cleanTarget } = require('./notice');
 const { createSettings } = require('./settings');
 const { cleanYoutubeUrl, musicPanelBounds, MUSIC_PANEL } = require('./music');
+const { overlayBadgeName, TRAY_BLINK } = require('./attention');
 
 const PROD_URL = 'https://kg-kyg-tomatok.web.app';
 /** 개발용: --app-url=http://localhost:5174 (이 컴퓨터 주소만 허용) */
@@ -58,6 +59,7 @@ if (!app.requestSingleInstanceLock()) {
 let quitting = false;
 let login = null;
 let unread = 0;
+let trayBlink = null;
 let hintedHide = false;
 /** 플레이어 페이지가 알려 주는 상태 */
 let music = { playing: false, title: '', count: 0 };
@@ -147,6 +149,10 @@ function createChatWindow({ hidden = START_HIDDEN } = {}) {
   };
   chatWin.on('resize', saveBounds);
   chatWin.on('move', saveBounds);
+  // 작업 표시줄 단추: 창을 보면 깜빡임을 멈추고, 다시 나타날 때 숫자 배지를 다시 붙임
+  chatWin.on('focus', () => chatWin?.flashFrame(false));
+  chatWin.on('show', updateTaskbarBadge);
+  chatWin.once('ready-to-show', updateTaskbarBadge);
 
   // 닫기 = 숨기기 (트레이·캐릭터가 계속 알려 줌). 종료는 트레이/캐릭터 메뉴에서
   chatWin.on('close', (e) => {
@@ -439,8 +445,60 @@ function refreshTrayMenu() {
   tray.setToolTip(unread > 0 ? `tomatok · 안 읽은 메시지 ${unread > 999 ? '999+' : unread}개` : 'tomatok');
 }
 
+// ── 작업 표시줄·트레이 알림 (0.3.3) ─────────────────────
+const trayImage = (dot) => nativeImage.createFromPath(path.join(ASSETS, dot ? 'tray-unread.png' : 'tray.png'));
+
+/** 채팅 창 작업 표시줄 단추 오른쪽 아래 안 읽은 수 배지 (Windows) */
+function updateTaskbarBadge() {
+  if (process.platform !== 'win32' || !chatWin || chatWin.isDestroyed()) return;
+  const name = overlayBadgeName(unread);
+  chatWin.setOverlayIcon(name ? nativeImage.createFromPath(path.join(ASSETS, 'badge', `${name}.png`)) : null, name ? `안 읽은 메시지 ${unread}개` : '');
+}
+
+/** 트레이 토마토: 깜빡이는 중이 아니면 안 읽은 메시지가 있을 때 점 */
+function updateTrayImage() {
+  if (tray && !trayBlink) tray.setImage(trayImage(unread > 0));
+}
+
+/** 새 메시지: 작업 표시줄 단추 깜빡임(창을 누를 때까지) + 트레이 토마토 몇 번 깜빡 */
+function attention() {
+  if (chatWin && !chatWin.isDestroyed() && !chatWin.isFocused()) chatWin.flashFrame(true);
+  if (!tray) return;
+  clearInterval(trayBlink);
+  let i = 0;
+  trayBlink = setInterval(() => {
+    i++;
+    if (i > TRAY_BLINK.times || !tray) {
+      clearInterval(trayBlink);
+      trayBlink = null;
+      updateTrayImage();
+      return;
+    }
+    tray.setImage(trayImage(i % 2 === 1));
+  }, TRAY_BLINK.intervalMs);
+}
+
+/** 자가 점검용: 배지·트레이 그림이 패키지 안에서 제대로 불러와지는지 + 알림 흐름이 예외 없이 도는지 */
+function attentionSelfCheck() {
+  const img = (rel) => nativeImage.createFromPath(path.join(ASSETS, rel));
+  const one = img('badge/1.png');
+  unread = 12;
+  updateTaskbarBadge();
+  updateTrayImage();
+  attention();
+  return {
+    badgeName12: overlayBadgeName(12),
+    badgeMissing: ['1', '5', '9', '9plus'].filter((n) => img(`badge/${n}.png`).isEmpty()),
+    badgeScales: one.getScaleFactors(),
+    trayDotMissing: img('tray-unread.png').isEmpty(),
+    trayDotScales: img('tray-unread.png').getScaleFactors(),
+    blinking: !!trayBlink,
+  };
+}
+attentionSelfCheck.blinking = () => !!trayBlink;
+
 function createTray() {
-  tray = new Tray(nativeImage.createFromPath(path.join(ASSETS, 'tray.png')));
+  tray = new Tray(trayImage(unread > 0));
   tray.on('click', showChat);
   refreshTrayMenu();
 }
@@ -457,6 +515,7 @@ ipcMain.on('chat:notify', (e, raw) => {
   if (!n) return;
   // 작은 아이콘일 때는 말풍선 없이 아이콘이 폴짝 + 알림음 (렌더러가 판단)
   mascotWin.webContents.send('mascot:notify', n);
+  attention();
 });
 
 ipcMain.on('chat:unread', (e, n) => {
@@ -464,6 +523,8 @@ ipcMain.on('chat:unread', (e, n) => {
   unread = Math.max(0, Math.min(99999, Number(n) || 0));
   mascotWin?.webContents.send('mascot:unread', unread);
   refreshTrayMenu();
+  updateTaskbarBadge();
+  updateTrayImage();
 });
 
 ipcMain.handle('chat:google-sign-in', async (e) => {
@@ -574,7 +635,7 @@ app.whenReady().then(() => {
   screen.on('display-added', resnapMascot);
   screen.on('display-removed', resnapMascot);
 
-  if (SELF_TEST) require('./selfTest').run({ mascotWin, chatWin, placeMascot, screen, quit });
+  if (SELF_TEST) require('./selfTest').run({ mascotWin, chatWin, placeMascot, screen, quit, attentionSelfCheck });
 });
 
 app.on('before-quit', () => {

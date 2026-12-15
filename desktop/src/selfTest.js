@@ -8,7 +8,7 @@ const path = require('node:path');
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function run({ mascotWin, placeMascot, screen, quit }) {
+async function run({ mascotWin, placeMascot, screen, quit, attentionSelfCheck }) {
   const outArg = process.argv.find((a) => a.startsWith('--self-test-out='));
   const out = outArg ? outArg.slice('--self-test-out='.length) : null;
   const report = { ok: true, steps: [] };
@@ -66,6 +66,12 @@ async function run({ mascotWin, placeMascot, screen, quit }) {
     await wait(900);
     await shot('7-music-on');
     report.musicOn = await mascotWin.webContents.executeJavaScript(musicState);
+    // 작업 표시줄 배지·트레이 점 (0.3.3): 그림이 불러와지는지, 깜빡임이 돌고 끝나는지
+    if (attentionSelfCheck) {
+      report.attention = attentionSelfCheck();
+      await wait(3200);
+      report.attention.blinkEnded = !attentionSelfCheck.blinking?.();
+    }
   } catch (e) {
     report.ok = false;
     report.error = String(e && e.stack ? e.stack : e);

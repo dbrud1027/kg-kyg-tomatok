@@ -2,6 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { placeOnTaskbar, MASCOT_SIZE, CHAR_HALF, RIGHT_EXTRA } = require('../src/geometry');
+const { overlayBadgeName } = require('../src/attention');
 const { startLoopbackLogin } = require('../src/loopback');
 const { cleanNotice, cleanTarget } = require('../src/notice');
 
@@ -108,4 +109,14 @@ test('음악 패널은 작업 표시줄 위, 말풍선을 가리지 않게 캐�
   assert.equal(tall.height, MUSIC_PANEL.maxHeight);
   const small = musicPanelBounds(900, { x: 1707, y: 0, width: 1280, height: 400 });
   assert.ok(small.height <= 400 - 16 && small.x >= 1707 + 6);
+});
+
+test('작업 표시줄 배지: 0은 없음, 1~9는 숫자, 10 이상은 9+', () => {
+  assert.equal(overlayBadgeName(0), null);
+  assert.equal(overlayBadgeName(-3), null);
+  assert.equal(overlayBadgeName('x'), null);
+  assert.equal(overlayBadgeName(1), '1');
+  assert.equal(overlayBadgeName(9), '9');
+  assert.equal(overlayBadgeName(10), '9plus');
+  assert.equal(overlayBadgeName(12345), '9plus');
 });

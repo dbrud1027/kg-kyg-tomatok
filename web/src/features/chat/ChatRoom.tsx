@@ -89,7 +89,7 @@ export function ChatRoom({ roomId }: { roomId: string }) {
   const [promptOf, setPromptOf] = useState<Message | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<Message | null>(null);
   const [dragging, setDragging] = useState(false);
-  const [visible, setVisible] = useState(() => document.visibilityState === 'visible');
+  const [visible, setVisible] = useState(isActivePage);
   const [now, setNow] = useState(Date.now());
 
   // ── 구독 ──
@@ -112,14 +112,18 @@ export function ChatRoom({ roomId }: { roomId: string }) {
   const messages = useMemo(() => visibleMessages(raw, me.uid, prefs.clearedAt), [raw, me.uid, prefs.clearedAt]);
   const hasMore = raw.length >= limit && limit < MAX_LOADED;
 
-  // ── 읽음 처리: 창이 보일 때 새 메시지가 오면 ──
+  // ── 읽음 처리: 창이 보이고 '활성'일 때만 (2026-12-15) ──
+  // 화면에 보이기만 하고 다른 프로그램을 쓰는 중(포커스 없음)이면 읽지 않은 채로 둠 → 바탕화면 토마토 숫자·작업 표시줄 알림이 쌓임.
+  // 창을 누르거나 돌아오면(focus) 그때 읽음. 메신저 PC 앱과 같은 동작
   useEffect(() => {
-    const on = () => setVisible(document.visibilityState === 'visible');
+    const on = () => setVisible(isActivePage());
     document.addEventListener('visibilitychange', on);
     window.addEventListener('focus', on);
+    window.addEventListener('blur', on);
     return () => {
       document.removeEventListener('visibilitychange', on);
       window.removeEventListener('focus', on);
+      window.removeEventListener('blur', on);
     };
   }, []);
   const markedFor = useRef(-1);
@@ -847,4 +851,9 @@ export function ChatRoom({ roomId }: { roomId: string }) {
       )}
     </section>
   );
+}
+
+/** 페이지가 보이고 이 창에 포커스가 있을 때만 true — 읽음 처리 기준 */
+function isActivePage() {
+  return document.visibilityState === 'visible' && document.hasFocus();
 }

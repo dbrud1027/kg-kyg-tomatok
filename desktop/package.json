@@ -1,7 +1,7 @@
 {
   "name": "tomatok-desktop",
   "productName": "tomatok",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "tomatok 바탕화면 토마토 — 작업 표시줄 위에서 새 메시지를 말풍선·알림음으로 알려 주고, 유튜브 음악도 켜고 끄는 데스크톱 앱",
   "private": true,
   "main": "src/main.js",
